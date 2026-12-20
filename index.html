@@ -183,7 +183,7 @@ html[lang=en] span[data-l=en],html[lang=de] span[data-l=de],html[lang=en] a[data
 <script>
 (function(){
 var h=document.documentElement,q=new URLSearchParams(location.search).get("lang");
-var l=q||localStorage.getItem("l")||((navigator.language||"en").slice(0,2)=="de"?"de":"en");
+var l=q||"en";
 function set(x){h.lang=x;try{localStorage.setItem("l",x)}catch(e){}document.querySelectorAll("[data-set]").forEach(function(b){b.className=b.dataset.set==x?"on":""})}
 document.querySelectorAll("[data-set]").forEach(function(b){b.onclick=function(){set(b.dataset.set)}});set(l)})();
 </script>
