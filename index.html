@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLEANER by Dani Koenig – Clean up your rekordbox library</title>
+<meta name="description" content="CLEANER is a free Mac app that cleans up genres, artists and titles in your rekordbox 7 library.">
+<style>
+:root{--bg:#121317;--card:#1d1f24;--line:#2b2e35;--text:#eceef2;--dim:#9aa0ab;--acc:#ff9a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Helvetica,Arial,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:0 22px}
+header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:bold;letter-spacing:1px}.logo small{font-size:13px;color:var(--dim);font-weight:normal;letter-spacing:0;margin-left:8px}
+.lang button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.hero{padding:46px 0 34px}
+.hero h1{font-size:54px;line-height:1.05;margin:0 0 14px}.hero h1 b{color:var(--acc)}
+.hero p{font-size:20px;color:var(--dim);margin:0 0 26px;max-width:600px}
+.btn{display:inline-block;background:var(--acc);color:#111;text-decoration:none;font-weight:bold;padding:13px 24px;border-radius:6px;font-size:18px}
+.meta{color:var(--dim);font-size:14px;margin-top:12px}
+h2{font-size:28px;margin:46px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:26px 0 6px;color:var(--acc)}
+p,li{margin:8px 0}ul,ol{padding-left:22px}
+code,kbd{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font:14px/1.4 Menlo,monospace}
+.note{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:4px;margin:16px 0}
+.note b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:normal;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px;font-size:15px}nav a{color:var(--dim)}nav a:hover{color:var(--acc)}
+footer{margin:60px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+a{color:var(--acc)}
+[data-l]{display:none}html[lang=en] [data-l=en],html[lang=de] [data-l=de]{display:block}
+html[lang=en] span[data-l=en],html[lang=de] span[data-l=de],html[lang=en] a[data-l=en],html[lang=de] a[data-l=de]{display:inline}
+@media(max-width:600px){.hero h1{font-size:40px}}
+@media print{body{background:#fff;color:#111}:root{--card:#f3f3f3;--line:#ccc;--dim:#555;--acc:#b85d12}.btn,.lang,nav{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">CLEANER<small>by Dani Koenig</small></div>
+<div class="lang"><button data-set="en">English</button> <button data-set="de">Deutsch</button></div></header>
+
+<section class="hero">
+<div data-l="en"><h1>Clean up your <b>rekordbox</b> library.</h1>
+<p>Merge genres, fix artist spellings and tidy up titles. A free Mac app, made by a DJ for DJs.</p></div>
+<div data-l="de"><h1>Räum deine <b>rekordbox</b>-Library auf.</h1>
+<p>Genres zusammenlegen, Artist-Schreibweisen korrigieren, Titel aufräumen. Eine kostenlose Mac-App, von einem DJ für DJs.</p></div>
+<a class="btn" href="https://github.com/danikoenig/Cleaner/releases/latest/download/CLEANER.dmg"><span data-l="en">Download CLEANER 1.0 for Mac</span><span data-l="de">CLEANER 1.0 für Mac laden</span></a>
+<div class="meta"><span data-l="en">macOS, Apple Silicon · rekordbox 7 · signed and notarized by Apple</span><span data-l="de">macOS, Apple Silicon · rekordbox 7 · von Apple signiert und notarisiert</span></div>
+</section>
+
+<nav>
+<a href="#start"><span data-l="en">Getting started</span><span data-l="de">Erste Schritte</span></a>
+<a href="#genre">Genre Cleanup</a>
+<a href="#artist">Artist Cleanup</a>
+<a href="#fixes">Smart Fixes</a>
+<a href="#safety"><span data-l="en">Backup and Undo</span><span data-l="de">Backup und Rückgängig</span></a>
+<a href="#settings"><span data-l="en">Settings</span><span data-l="de">Einstellungen</span></a>
+<a href="#help"><span data-l="en">Troubleshooting</span><span data-l="de">Probleme</span></a>
+</nav>
+
+<!-- ============ ENGLISH ============ -->
+<div data-l="en">
+<h2 id="start">Getting started</h2>
+<h3>Requirements</h3>
+<ul><li>A Mac with Apple Silicon (M1 or newer)</li><li>rekordbox 7 (rekordbox 6 and Intel Macs are not supported)</li></ul>
+<h3>Install</h3>
+<ol><li>Download <b>CLEANER.dmg</b> and open it.</li><li>Drag <b>CLEANER</b> onto the <b>Applications</b> folder.</li><li>Open CLEANER from Applications. The app is signed and notarized, so it opens normally.</li></ol>
+<h3>First start: make a backup</h3>
+<div class="note"><b>Important.</b> CLEANER changes your rekordbox library and the tags in your music files. Make a backup first.</div>
+<ol><li>Open rekordbox.</li><li>Choose <code>File &gt; Library &gt; Backup Library</code>.</li><li>Include the music files (answer YES).</li><li>Save the backup on <b>another drive</b>.</li><li>Quit rekordbox. CLEANER only saves while rekordbox is closed.</li></ol>
+<p>Tick the box in the CLEANER window to confirm. The app does not continue without it.</p>
+<p>CLEANER finds your rekordbox database by itself. If it does not, or you want another one, use the menu at the top right (three lines) and choose another database.</p>
+<h3>How it works in general</h3>
+<ul><li>CLEANER never changes anything on its own. You select, you check the preview, you save.</li><li>Before saving, you always see a preview of what will change. <kbd>Enter</kbd> shows the preview, <kbd>Enter</kbd> again saves.</li><li>The checkbox <b>MP3/M4A tags</b> at the top decides whether the tags inside your MP3 and M4A files are changed as well. Other file types are changed in rekordbox only.</li></ul>
+
+<h2 id="genre">Genre Cleanup</h2>
+<p>All your genres are shown as buttons with the number of tracks. They are sorted into groups such as House, Techno / Trance or Hip Hop.</p>
+<ol><li>Click all genres that should become one (for example <i>House</i>, <i>Deep House</i>, <i>house music</i>).</li><li>Type the new name in the field at the bottom. Or <kbd>Shift</kbd>-click a genre to take over its name.</li><li>Press <kbd>Enter</kbd> to see the preview, press <kbd>Enter</kbd> again to save.</li></ol>
+<table><tr><th>Action</th><th>Result</th></tr>
+<tr><td>Click</td><td>Select or deselect a genre</td></tr>
+<tr><td><kbd>Shift</kbd> + click</td><td>Take over the name of this genre as the new name</td></tr>
+<tr><td><kbd>Option</kbd> + click</td><td>Show the tracks of this genre</td></tr>
+<tr><td>Right-click</td><td>Lock a genre, shown as [fix]. It cannot be selected by accident</td></tr></table>
+
+<h2 id="artist">Artist Cleanup</h2>
+<p>The same artist is often written in several ways: <i>Kerri Chandler</i>, <i>kerri chandler</i>, <i>Kerri Chandler </i>. This view merges them.</p>
+<ul><li><b>Variants</b> shows all artists that differ only in spelling or capitals. The letters A to Z and # list all artists.</li><li>Select the variants, type or <kbd>Shift</kbd>-click the correct name, then <kbd>Enter</kbd> twice.</li></ul>
+<h3>Check spelling</h3>
+<p>The button <b>Check spelling</b> looks up the artists online (MusicBrainz, Deezer and Discogs). It needs an internet connection. If you select artists first, only those are checked.</p>
+<ul><li><b>Green</b> = spelled this way on those sites.</li><li><b>Blue</b> = suggestion. Click it to take it over.</li></ul>
+<p>It is only a hint. You decide. Discogs works better with a free personal token, which you can enter in the settings menu. It is optional.</p>
+
+<h2 id="fixes">Smart Fixes</h2>
+<p>Finds titles with typical problems and suggests a cleaner version. Four fixes can be switched on and off at the top:</p>
+<ul><li><b>Underscores and spaces:</b> <code>Artist_Title_Remix</code> becomes <code>Artist Title - Remix</code> or similar.</li><li><b>BPM and Camelot prefix:</b> removes things like <code>128 BPM -</code> or <code>8A -</code> at the start.</li><li><b>Casing:</b> fixes titles that are all capitals or all lowercase.</li><li><b>[ ] and { } to ( ):</b> all brackets become round brackets. Two in a row get a dash in between: <code>(DKO Treatment) (Remix)</code> becomes <code>(DKO Treatment - Remix)</code>.</li></ul>
+<h3>Work through the list</h3>
+<ol><li>The list shows <b>Current</b> and <b>New</b> for every title with a suggestion.</li><li>Tick the titles you want to change. Click a row to tick it, <kbd>Shift</kbd>-click ticks a whole range, the box in the header ticks all.</li><li><b>Double-click</b> in the <b>New</b> column to edit the suggestion yourself.</li><li>Press <kbd>Enter</kbd> for the preview, <kbd>Enter</kbd> again to save. Only ticked rows are saved.</li></ol>
+<p>CLEANER learns from your own corrections, for example how you like a certain word separated. Spaces at the start or end and double spaces are highlighted in the Current column. Drag the copper line in the column header to change the column width. Use the filter field to search for an artist or a title.</p>
+
+<h2 id="safety">Backup and Undo</h2>
+<ul><li>Before every save, CLEANER makes a copy of your rekordbox database. The last 10 copies are kept. Open them with <code>File &gt; Show Backups</code>.</li><li>Every change is checked on a copy first. Only if the check passes is your real database replaced.</li><li><b>Undo</b> (button or <kbd>Cmd</kbd>+<kbd>Z</kbd>) reverts the last change.</li><li><b>Write missing tags</b> copies the rekordbox values into the file tags of MP3 and M4A files where they differ.</li></ul>
+<div class="note"><b>Still make your own backup.</b> The rekordbox backup from the first start is your real safety net.</div>
+
+<h2 id="settings">Settings</h2>
+<p>Open the menu with the three lines at the top right.</p>
+<ul><li><b>Font size</b> and <b>line spacing</b></li><li><b>Language:</b> English or German. The app starts in your system language.</li><li><b>Theme:</b> Init, Light Gray, Dark or Colorblind</li><li><b>Database:</b> shows which database is used. Choose another one or show it in Finder.</li><li><b>Discogs token:</b> optional, for a better spelling check.</li></ul>
+
+<h2 id="help">Troubleshooting</h2>
+<table>
+<tr><td><b>"Please quit rekordbox first"</b></td><td>Quit rekordbox completely, then save again.</td></tr>
+<tr><td><b>"rekordbox seems to be running"</b></td><td>Quit rekordbox, then reload the library in CLEANER (File menu).</td></tr>
+<tr><td><b>"Please connect the drive"</b></td><td>Your library is on an external drive. Connect it and restart CLEANER.</td></tr>
+<tr><td><b>No database found</b></td><td>Choose the file <code>master.db</code> yourself in the settings menu.</td></tr>
+<tr><td><b>Changes not visible in rekordbox</b></td><td>Start rekordbox again. CLEANER must be saved and rekordbox closed while you change.</td></tr>
+</table>
+<p>Questions or ideas? Leave a comment under the video or get in touch via <a href="https://linktr.ee/danikoenig">linktr.ee/danikoenig</a>.</p>
+</div>
+
+<!-- ============ DEUTSCH ============ -->
+<div data-l="de">
+<h2 id="start">Erste Schritte</h2>
+<h3>Voraussetzungen</h3>
+<ul><li>Ein Mac mit Apple Silicon (M1 oder neuer)</li><li>rekordbox 7 (rekordbox 6 und Intel-Macs werden nicht unterstützt)</li></ul>
+<h3>Installieren</h3>
+<ol><li><b>CLEANER.dmg</b> laden und öffnen.</li><li><b>CLEANER</b> auf den Ordner <b>Programme</b> ziehen.</li><li>CLEANER aus Programme öffnen. Die App ist signiert und notarisiert und öffnet sich ganz normal.</li></ol>
+<h3>Erster Start: zuerst ein Backup</h3>
+<div class="note"><b>Wichtig.</b> CLEANER ändert deine rekordbox-Library und die Tags in deinen Musikdateien. Mach vorher ein Backup.</div>
+<ol><li>rekordbox öffnen.</li><li><code>File &gt; Library &gt; Backup Library</code> wählen.</li><li>Die Musikdateien mit einschliessen (YES).</li><li>Das Backup auf einer <b>anderen Festplatte</b> speichern.</li><li>rekordbox beenden. CLEANER speichert nur, wenn rekordbox geschlossen ist.</li></ol>
+<p>Setz im CLEANER-Fenster den Haken zur Bestätigung. Ohne diesen Haken geht die App nicht weiter.</p>
+<p>CLEANER findet deine rekordbox-Datenbank selbst. Wenn nicht, oder wenn du eine andere willst, nimm das Menü oben rechts (drei Striche) und wähle eine andere Datenbank.</p>
+<h3>So funktioniert es allgemein</h3>
+<ul><li>CLEANER ändert nie etwas von selbst. Du wählst aus, prüfst die Vorschau und speicherst.</li><li>Vor dem Speichern siehst du immer, was sich ändert. <kbd>Enter</kbd> zeigt die Vorschau, nochmals <kbd>Enter</kbd> speichert.</li><li>Der Haken <b>MP3/M4A-Tags</b> oben bestimmt, ob auch die Tags in deinen MP3- und M4A-Dateien geändert werden. Andere Dateitypen werden nur in rekordbox geändert.</li></ul>
+
+<h2 id="genre">Genre Cleanup</h2>
+<p>Alle deine Genres erscheinen als Knöpfe mit der Anzahl Tracks, geordnet in Gruppen wie House, Techno / Trance oder Hip Hop.</p>
+<ol><li>Klick alle Genres an, die eins werden sollen (zum Beispiel <i>House</i>, <i>Deep House</i>, <i>house music</i>).</li><li>Tipp den neuen Namen unten ins Feld. Oder <kbd>Shift</kbd>-Klick auf ein Genre, um dessen Namen zu übernehmen.</li><li><kbd>Enter</kbd> zeigt die Vorschau, nochmals <kbd>Enter</kbd> speichert.</li></ol>
+<table><tr><th>Aktion</th><th>Wirkung</th></tr>
+<tr><td>Klick</td><td>Genre wählen oder abwählen</td></tr>
+<tr><td><kbd>Shift</kbd> + Klick</td><td>Den Namen dieses Genres als neuen Namen übernehmen</td></tr>
+<tr><td><kbd>Option</kbd> + Klick</td><td>Die Tracks dieses Genres anzeigen</td></tr>
+<tr><td>Rechtsklick</td><td>Genre sperren, angezeigt als [fix]. Es lässt sich nicht mehr aus Versehen wählen</td></tr></table>
+
+<h2 id="artist">Artist Cleanup</h2>
+<p>Derselbe Artist ist oft verschieden geschrieben: <i>Kerri Chandler</i>, <i>kerri chandler</i>, <i>Kerri Chandler </i>. Diese Ansicht legt sie zusammen.</p>
+<ul><li><b>Varianten</b> zeigt alle Artists, die sich nur in Schreibweise oder Gross-/Kleinschreibung unterscheiden. Die Buchstaben A bis Z und # listen alle Artists auf.</li><li>Varianten wählen, den richtigen Namen tippen oder mit <kbd>Shift</kbd>-Klick übernehmen, dann zweimal <kbd>Enter</kbd>.</li></ul>
+<h3>Schreibweise prüfen</h3>
+<p>Der Knopf <b>Schreibweise prüfen</b> sucht die Artists online (MusicBrainz, Deezer und Discogs). Dafür brauchst du Internet. Wenn du vorher Artists auswählst, werden nur diese geprüft.</p>
+<ul><li><b>Grün</b> = auf diesen Seiten so geschrieben.</li><li><b>Blau</b> = Vorschlag. Klick drauf, um ihn zu übernehmen.</li></ul>
+<p>Das ist nur ein Hinweis. Du entscheidest. Discogs funktioniert besser mit einem kostenlosen persönlichen Token, den du im Einstellungsmenü eingeben kannst. Er ist freiwillig.</p>
+
+<h2 id="fixes">Smart Fixes</h2>
+<p>Findet Titel mit typischen Problemen und schlägt eine sauberere Version vor. Vier Korrekturen lassen sich oben ein- und ausschalten:</p>
+<ul><li><b>Underlines und Leerzeichen:</b> <code>Artist_Title_Remix</code> wird zu <code>Artist Title - Remix</code> oder ähnlich.</li><li><b>BPM- und Camelot-Vorsatz:</b> entfernt am Anfang Dinge wie <code>128 BPM -</code> oder <code>8A -</code>.</li><li><b>Gross-/Kleinschreibung:</b> korrigiert Titel, die nur in Grossbuchstaben oder nur in Kleinbuchstaben stehen.</li><li><b>[ ] und { } zu ( ):</b> alle Klammern werden runde Klammern. Zwei hintereinander bekommen einen Bindestrich dazwischen: <code>(DKO Treatment) (Remix)</code> wird zu <code>(DKO Treatment - Remix)</code>.</li></ul>
+<h3>Die Liste durcharbeiten</h3>
+<ol><li>Die Liste zeigt <b>Jetzt</b> und <b>Neu</b> für jeden Titel mit Vorschlag.</li><li>Hak die Titel an, die du ändern willst. Klick auf eine Zeile hakt sie an, <kbd>Shift</kbd>-Klick hakt einen ganzen Bereich an, das Kästchen in der Kopfzeile hakt alle an.</li><li><b>Doppelklick</b> in der Spalte <b>Neu</b>, um den Vorschlag selbst zu ändern.</li><li><kbd>Enter</kbd> zeigt die Vorschau, nochmals <kbd>Enter</kbd> speichert. Gespeichert wird nur, was angehakt ist.</li></ol>
+<p>CLEANER lernt aus deinen eigenen Korrekturen, zum Beispiel wie du ein bestimmtes Wort abtrennst. Leerzeichen am Anfang oder Ende und doppelte Leerzeichen sind in der Spalte Jetzt markiert. Die Spaltenbreite änderst du, indem du die Kupferlinie in der Kopfzeile ziehst. Mit dem Filterfeld suchst du nach einem Artist oder Titel.</p>
+
+<h2 id="safety">Backup und Rückgängig</h2>
+<ul><li>Vor jedem Speichern macht CLEANER eine Kopie deiner rekordbox-Datenbank. Die letzten 10 Kopien bleiben erhalten. Du öffnest sie mit <code>Ablage &gt; Backups zeigen</code>.</li><li>Jede Änderung wird zuerst auf einer Kopie geprüft. Nur wenn die Prüfung besteht, wird deine echte Datenbank ersetzt.</li><li><b>Rückgängig</b> (Knopf oder <kbd>Cmd</kbd>+<kbd>Z</kbd>) macht die letzte Änderung rückgängig.</li><li><b>Tags nachtragen</b> schreibt die rekordbox-Werte in die Datei-Tags von MP3- und M4A-Dateien, wo sie abweichen.</li></ul>
+<div class="note"><b>Mach trotzdem dein eigenes Backup.</b> Das rekordbox-Backup vom ersten Start ist dein eigentliches Sicherheitsnetz.</div>
+
+<h2 id="settings">Einstellungen</h2>
+<p>Das Menü öffnest du mit den drei Strichen oben rechts.</p>
+<ul><li><b>Schriftgrösse</b> und <b>Zeilenabstand</b></li><li><b>Sprache:</b> Deutsch oder Englisch. Die App startet in der Systemsprache.</li><li><b>Theme:</b> Init, Light Gray, Dark oder Colorblind</li><li><b>Datenbank:</b> zeigt, welche Datenbank benutzt wird. Eine andere wählen oder im Finder zeigen.</li><li><b>Discogs-Token:</b> freiwillig, für eine bessere Schreibweisen-Prüfung.</li></ul>
+
+<h2 id="help">Probleme</h2>
+<table>
+<tr><td><b>«Bitte zuerst Rekordbox beenden»</b></td><td>rekordbox ganz beenden und nochmals speichern.</td></tr>
+<tr><td><b>«Rekordbox scheint offen zu sein»</b></td><td>rekordbox beenden, dann die Library in CLEANER neu laden (Ablage-Menü).</td></tr>
+<tr><td><b>«Bitte die Festplatte anschliessen»</b></td><td>Deine Library liegt auf einer externen Festplatte. Anschliessen und CLEANER neu starten.</td></tr>
+<tr><td><b>Keine Datenbank gefunden</b></td><td>Die Datei <code>master.db</code> im Einstellungsmenü selbst wählen.</td></tr>
+<tr><td><b>Änderungen in rekordbox nicht sichtbar</b></td><td>rekordbox neu starten. Beim Ändern muss rekordbox geschlossen sein.</td></tr>
+</table>
+<p>Fragen oder Ideen? Hinterlass einen Kommentar unter dem Video oder melde dich über <a href="https://linktr.ee/danikoenig">linktr.ee/danikoenig</a>.</p>
+</div>
+
+<footer>
+<div data-l="en">CLEANER 1.0 · by Dani Koenig · Use at your own risk. Not an AlphaTheta product. For rekordbox 7 and Macs with Apple silicon.</div>
+<div data-l="de">CLEANER 1.0 · von Dani Koenig · Benutzung auf eigene Gefahr. Kein Produkt von AlphaTheta. Für rekordbox 7 und Macs mit Apple Silicon.</div>
+</footer>
+</div>
+<script>
+(function(){
+var h=document.documentElement,q=new URLSearchParams(location.search).get("lang");
+var l=q||localStorage.getItem("l")||((navigator.language||"en").slice(0,2)=="de"?"de":"en");
+function set(x){h.lang=x;try{localStorage.setItem("l",x)}catch(e){}document.querySelectorAll("[data-set]").forEach(function(b){b.className=b.dataset.set==x?"on":""})}
+document.querySelectorAll("[data-set]").forEach(function(b){b.onclick=function(){set(b.dataset.set)}});set(l)})();
+</script>
+</body>
+</html>
